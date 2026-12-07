@@ -191,6 +191,11 @@ export function createApp({
         error: "Upstream AI rate limit reached. Please wait a moment and try again.",
       });
     }
+    if (err?.status === 503) {
+      return res.status(503).json({
+        error: "The AI model is temporarily busy due to high demand. Please try again in a moment.",
+      });
+    }
 
     console.error("[chat-backend] Error:", err?.message || "Unknown error");
     return res.status(500).json({
