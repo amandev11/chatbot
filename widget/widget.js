@@ -46,6 +46,22 @@
     return trimmed ? trimmed.slice(0, maxLen) : fallback;
   }
 
+  function parsePrompts(rawPrompts, fallback) {
+    if (Array.isArray(rawPrompts)) {
+      const cleaned = rawPrompts.map((p) => sanitizeText(p, "", 120)).filter(Boolean).slice(0, 4);
+      return cleaned.length ? cleaned : fallback;
+    }
+    if (typeof rawPrompts === "string" && rawPrompts.trim()) {
+      const cleaned = rawPrompts
+        .split("|")
+        .map((p) => sanitizeText(p, "", 120))
+        .filter(Boolean)
+        .slice(0, 4);
+      return cleaned.length ? cleaned : fallback;
+    }
+    return fallback;
+  }
+
   const config = {
     apiUrl: sanitizeApiUrl(
       dataset.apiUrl || globalConfig.apiUrl,
@@ -68,7 +84,13 @@
       80
     ),
     accent: sanitizeHexColor(dataset.accent || globalConfig.accent, "#2563eb"),
+    theme: (dataset.theme || globalConfig.theme) === "dark" ? "dark" : "light",
     position: (dataset.position || globalConfig.position) === "left" ? "left" : "right",
+    prompts: parsePrompts(dataset.prompts || globalConfig.prompts, [
+      "What are your pricing plans?",
+      "Is NovaDesk SOC 2 compliant?",
+      "How does the 14-day trial work?",
+    ]),
     maxLength: 1000,
   };
 
@@ -93,21 +115,24 @@
     return svg;
   }
 
+  const isDark = config.theme === "dark";
   const CSS_TEXT = `
     :host {
       --gcw-accent: ${config.accent};
-      --gcw-accent-dark: color-mix(in srgb, var(--gcw-accent) 85%, #000000);
-      --gcw-bg: #ffffff;
-      --gcw-surface: #f8fafc;
-      --gcw-border: #e2e8f0;
-      --gcw-text: #0f172a;
-      --gcw-muted: #64748b;
+      --gcw-accent-dark: ${isDark ? "color-mix(in srgb, var(--gcw-accent) 85%, #ffffff)" : "color-mix(in srgb, var(--gcw-accent) 85%, #000000)"};
+      --gcw-bg: ${isDark ? "#0d0d0c" : "#ffffff"};
+      --gcw-surface: ${isDark ? "#151514" : "#f8fafc"};
+      --gcw-border: ${isDark ? "#2a2a28" : "#e2e8f0"};
+      --gcw-text: ${isDark ? "#ecebe6" : "#0f172a"};
+      --gcw-muted: ${isDark ? "#8a8984" : "#64748b"};
       --gcw-user-text: #ffffff;
-      --gcw-error-bg: #fef2f2;
-      --gcw-error-border: #fecaca;
-      --gcw-error-text: #991b1b;
+      --gcw-tag-bg: ${isDark ? "#232321" : "#e2e8f0"};
+      --gcw-chip-hover: ${isDark ? "#1f1f1d" : "#eff6ff"};
+      --gcw-error-bg: ${isDark ? "#2c1215" : "#fef2f2"};
+      --gcw-error-border: ${isDark ? "#7f1d1d" : "#fecaca"};
+      --gcw-error-text: ${isDark ? "#fca5a5" : "#991b1b"};
       --gcw-radius: 16px;
-      --gcw-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.25), 0 4px 12px rgba(15, 23, 42, 0.08);
+      --gcw-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.2);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       color: var(--gcw-text);
       line-height: 1.5;
@@ -137,7 +162,7 @@
       width: 56px;
       height: 56px;
       border-radius: 9999px;
-      border: none;
+      border: 1px solid ${isDark ? "rgba(236, 235, 230, 0.22)" : "transparent"};
       background: var(--gcw-accent);
       color: #ffffff;
       display: inline-flex;
@@ -331,7 +356,7 @@
     .gcw-source-tag {
       font-size: 11px;
       color: var(--gcw-muted);
-      background: #e2e8f0;
+      background: var(--gcw-tag-bg);
       padding: 2px 7px;
       border-radius: 9999px;
     }
@@ -357,7 +382,7 @@
 
     .gcw-chip:hover {
       border-color: var(--gcw-accent);
-      background: #eff6ff;
+      background: var(--gcw-chip-hover);
     }
 
     .gcw-typing {
@@ -632,12 +657,7 @@
     function appendQuickChips() {
       const chipWrap = document.createElement("div");
       chipWrap.className = "gcw-chips";
-      const prompts = [
-        "What are your pricing plans?",
-        "Is NovaDesk SOC 2 compliant?",
-        "How does the 14-day trial work?",
-      ];
-      for (const promptText of prompts) {
+      for (const promptText of config.prompts) {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "gcw-chip";

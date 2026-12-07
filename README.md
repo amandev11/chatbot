@@ -89,17 +89,18 @@ Then open `http://localhost:4173/demo.html` in your browser and click the bottom
 
 ---
 
-## Embedding `widget.js` on Any Website
+## Embedding `widget.js` on Any Website (GitHub CDN Method)
 
-Host `widget/widget.js` on your CDN or static server, add your site's origin to `ALLOWED_ORIGINS` in `backend/.env`, and paste this `<script>` tag into your HTML:
+Serve `widget/widget.js` directly from GitHub via jsDelivr (avoid `raw.githubusercontent.com`, which browsers block due to `text/plain` MIME type), add your site's origin to `ALLOWED_ORIGINS` in `backend/.env`, and paste this `<script>` tag before `</body>`:
 
 ```html
 <script
-  src="https://your-domain.example.com/widget.js"
+  src="https://cdn.jsdelivr.net/gh/amandev11/chatbot@main/widget/widget.js"
   data-api-url="https://api.your-domain.example.com/api/chat"
   data-title="NovaDesk Support"
   data-subtitle="Ask about pricing, features, or security"
   data-accent="#2563eb"
+  data-theme="light"
   data-position="right"
   defer
 ></script>
@@ -115,7 +116,9 @@ Host `widget/widget.js` on your CDN or static server, add your site's origin to 
 | `data-welcome` | Default greeting | Initial assistant message |
 | `data-placeholder` | `Ask a plain-text question...` | Input placeholder text |
 | `data-accent` | `#2563eb` | Validated 3- or 6-digit hex accent color |
+| `data-theme` | `light` | Panel color scheme (`light` or `dark`) |
 | `data-position` | `right` | Bubble corner (`right` or `left`) |
+| `data-prompts` | NovaDesk defaults | Pipe-separated starter prompt chips (`Prompt 1\|Prompt 2\|Prompt 3`, up to 4) |
 
 ---
 
