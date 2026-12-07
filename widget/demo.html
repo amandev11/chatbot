@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaDesk | AI Support Widget Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      max-width: 720px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.75rem;
+    }
+
+    p {
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Host Website Simulation</span>
+    <h1>NovaDesk Customer Portal</h1>
+    <p>
+      This sample page demonstrates embedding the standalone AI chatbot widget via a single
+      <code>&lt;script&gt;</code> tag. Click the chat bubble in the bottom-right corner to ask
+      questions grounded in <code>backend/knowledge.json</code>.
+    </p>
+    <p>Embed snippet used on this page:</p>
+    <pre role="region" aria-label="Widget embed snippet" tabindex="0"><code>&lt;script
+  src="./widget.js"
+  data-api-url="http://localhost:3000/api/chat"
+  data-title="NovaDesk Support"
+  data-accent="#2563eb"
+  defer
+&gt;&lt;/script&gt;</code></pre>
+  </main>
+
+  <script
+    src="./widget.js"
+    data-api-url="http://localhost:3000/api/chat"
+    data-title="NovaDesk Support"
+    data-accent="#2563eb"
+    defer
+  ></script>
+</body>
+</html>

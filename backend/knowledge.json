@@ -1,0 +1,58 @@
+[
+  {
+    "id": "overview",
+    "title": "NovaDesk Platform Overview",
+    "category": "Product",
+    "tags": ["novadesk", "features", "overview", "ticketing", "helpdesk", "inbox"],
+    "content": "NovaDesk is an AI-assisted customer support and ticketing platform built for fast-moving SaaS and e-commerce teams. It unifies email, live chat, and in-app support tickets into a single shared inbox with automated routing, SLA timers, collision detection, and a built-in knowledge base."
+  },
+  {
+    "id": "pricing-plans",
+    "title": "NovaDesk Pricing and Plans",
+    "category": "Billing & Pricing",
+    "tags": ["pricing", "cost", "plans", "starter", "growth", "enterprise", "free", "seat"],
+    "content": "NovaDesk offers three plans: (1) Starter is $0/month for up to 3 agents and 500 tickets per month, including shared inbox and basic reporting. (2) Growth is $29 per agent/month (billed annually) or $35 monthly, adding unlimited tickets, custom SLAs, automated workflows, and API access. (3) Enterprise is custom-priced for 25+ agents and includes SAML SSO, dedicated onboarding, custom data retention, and 99.99% uptime SLA."
+  },
+  {
+    "id": "free-trial",
+    "title": "Free Tier and 14-Day Trial",
+    "category": "Billing & Pricing",
+    "tags": ["trial", "free", "credit card", "demo"],
+    "content": "Every new NovaDesk workspace includes a 14-day free trial of the Growth plan with no credit card required. At the end of the trial, workspaces can upgrade to Growth or automatically downgrade to the free Starter plan without losing existing ticket history."
+  },
+  {
+    "id": "security-compliance",
+    "title": "Security, Encryption, and Compliance",
+    "category": "Security",
+    "tags": ["security", "soc2", "gdpr", "encryption", "tls", "aes", "privacy", "sso"],
+    "content": "NovaDesk is SOC 2 Type II certified and GDPR compliant. All customer data is encrypted in transit using TLS 1.3 and at rest using AES-256. Role-based access control (RBAC), audit logs, IP allowlisting, and SAML 2.0 Single Sign-On (SSO) protect workspace access. NovaDesk never sells customer data or trains public foundation models on private ticket contents."
+  },
+  {
+    "id": "api-rate-limits",
+    "title": "REST API and Rate Limits",
+    "category": "Developers",
+    "tags": ["api", "rate limit", "webhooks", "sdk", "rest", "integration"],
+    "content": "The NovaDesk REST API supports ticket creation, user lookup, and webhook event delivery. Growth workspaces allow 300 API requests per minute per workspace, while Enterprise workspaces support 2,000 requests per minute with burst capacity. Standard HTTP 429 responses include Retry-After headers."
+  },
+  {
+    "id": "support-hours-sla",
+    "title": "Support Hours and Response SLAs",
+    "category": "Support",
+    "tags": ["support", "hours", "sla", "contact", "email", "response time"],
+    "content": "NovaDesk support engineers are available Monday through Friday, 06:00 to 20:00 UTC on Starter plans (24-hour target first response), and 24/7 for Growth (2-hour target response) and Enterprise (15-minute urgent response SLA). Reach human support anytime at support@novadesk.example.com."
+  },
+  {
+    "id": "onboarding-migration",
+    "title": "Onboarding and Data Migration",
+    "category": "Onboarding",
+    "tags": ["migration", "import", "csv", "onboarding", "setup"],
+    "content": "Teams can migrate historical tickets, macros, and customer profiles into NovaDesk using the self-serve CSV importer or the Migration API. Most teams complete setup in under 30 minutes. Enterprise customers receive a dedicated solutions engineer to validate data mapping."
+  },
+  {
+    "id": "refund-cancellation",
+    "title": "Cancellation and Refund Policy",
+    "category": "Billing & Pricing",
+    "tags": ["refund", "cancel", "cancellation", "billing", "invoice"],
+    "content": "You can cancel or downgrade your NovaDesk subscription anytime from Workspace Settings -> Billing. Monthly plans stop renewing at the end of the current billing cycle. Annual plans are eligible for a full refund within 14 days of initial purchase or renewal if requested via billing@novadesk.example.com."
+  }
+]
